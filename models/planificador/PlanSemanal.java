@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -29,15 +30,26 @@ private LocalDate fechaFin;
 @Column(name = "activo", nullable = false)
 private Boolean activo;
 
+@OneToMany(mappedBy = "planSemanal")
+@JsonManagedReference (value = "planes-comidas")
+private List<ComidaPlanificada> comidas;
+
+@OneToMany(mappedBy = "planSemanal")
+@JsonManagedReference(value = "planes-listas")
+private List<ListaMercado> listas;
+
     public PlanSemanal() {
     }
 
-    public PlanSemanal(UUID id, String nombre, LocalDate fechaInicio, LocalDate fechaFin, Boolean activo) {
+    public PlanSemanal(UUID id, String nombre, LocalDate fechaInicio, LocalDate fechaFin, Boolean activo,
+            List<ComidaPlanificada> comidas, List<ListaMercado> listas) {
         this.id = id;
         this.nombre = nombre;
         this.fechaInicio = fechaInicio;
         this.fechaFin = fechaFin;
         this.activo = activo;
+        this.comidas = comidas;
+        this.listas = listas;
     }
 
     public UUID getId() {
@@ -79,4 +91,22 @@ private Boolean activo;
     public void setActivo(Boolean activo) {
         this.activo = activo;
     }
+
+    public List<ComidaPlanificada> getComidas() {
+        return comidas;
+    }
+
+    public void setComidas(List<ComidaPlanificada> comidas) {
+        this.comidas = comidas;
+    }
+
+    public List<ListaMercado> getListas() {
+        return listas;
+    }
+
+    public void setListas(List<ListaMercado> listas) {
+        this.listas = listas;
+    }
+
+    
 }
