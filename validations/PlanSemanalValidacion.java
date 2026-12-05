@@ -1,5 +1,3 @@
-package com.sazon.planificador.validations;
-
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -26,15 +24,15 @@ private IPlanSemanalRepositorio repositorio;
 
 //Las validaciones de negocio se apoyan en el repositorio (el tuyo o el de tu compañero), que se inyecta con `@Autowired` como en clase. Si necesitas un `existsBy...` que no está entre tus 3 consultas, agrégalo al repositorio: no cuenta dentro de las 3.
 
-public void validarnombre(String nombre){
+public void validarNombre(String nombre){
  if (nombre == null || nombre.trim().length() < 3 || nombre.trim().length() > 60) {
     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El nombre es obligatorio, y debe ser entre 3 y 60 carácteres");
  }
 }
 
 public void validarFechaFin (LocalDate fechaFin, LocalDate fechaInicio){
-    if (fechaInicio == null || !fechaInicio.isBefore(fechaFin)) {
-    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La fecha de inicio es obligatoria, y debe ser inferior a la fecha final, es decir, menor a los 7 dias.");
+    if (fechaInicio == null) {
+    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La fecha de inicio es obligatoria para validar la fecha fin.");
  }
     if (fechaFin == null || !fechaFin.isAfter(fechaInicio) || fechaFin.isAfter(fechaInicio.plusDays(7))) {
         throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La fecha fin es obligatoria, debe ser posterior a la fecha de inicio y máximo 7 días después.");
@@ -42,6 +40,9 @@ public void validarFechaFin (LocalDate fechaFin, LocalDate fechaInicio){
 }
 
 public void validarUnSoloPlanActivo (UUID idUsuario, Boolean activo){
+    if (idUsuario == null) {
+         throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El id del Usuario es obligatorio.");
+    }
    if (Boolean.TRUE.equals(activo) && this.repositorio.existsByIdUsuarioAndActivoTrue(idUsuario)) {
     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El usuario no puede tener ya otro plan activo.");
 
