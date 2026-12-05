@@ -1,9 +1,11 @@
-package validations;
+package com.sazon.planificador.validations;
 
-import java.time.LocalDate;
-import java.util.UUID;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
-import repositories.planificador.IPlanSemanalRepositorio;
+import com.cesde.sazon.planificador.repository.IPlanSemanalRepositorio;
 
 @Component
 public class PlanSemanalValidacion {
@@ -22,8 +24,8 @@ private IPlanSemanalRepositorio repositorio;
 //Las validaciones de negocio se apoyan en el repositorio (el tuyo o el de tu compañero), que se inyecta con `@Autowired` como en clase. Si necesitas un `existsBy...` que no está entre tus 3 consultas, agrégalo al repositorio: no cuenta dentro de las 3.
 
 public void validarnombre(String nombre){
- if (!(nombre != null && nombre.trim().length() >= 3 && nombre.trim().length() <= 60)) {
-    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Campo Obligatorio, debe ser entre 3 y 60 carácteres");
+ if (nombre == null && nombre.trim().length() < 3 && nombre.trim().length() > 60) {
+    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El nombre es obligatorio, y debe ser entre 3 y 60 carácteres");
  }
 }
 
