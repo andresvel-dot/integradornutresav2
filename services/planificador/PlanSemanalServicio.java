@@ -2,6 +2,8 @@ package com.sazon.planificador.services;
 
 import com.cesde.sazon.planificador.entity.PlanSemanal;
 import com.cesde.sazon.planificador.repository.IPlanSemanalRepositorio;
+import com.sazon.planificador.validations.PlanSemanalValidacion;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -17,12 +19,16 @@ public class PlanSemanalServicio {
 @Autowired
 private  IPlanSemanalRepositorio repositorio;
 
+@Autowired
+private PlanSemanalValidacion validador;
+
 
 
 
 public PlanSemanal guardar (PlanSemanal datos){
-
-
+    this.validador.validarNombre(datos.getNombre());
+    this.validador.validarFechaFin(datos.getFechaFin());
+    this.validador.validarUnSoloPlanActivo(datos.getidUsuario());
     return this.repositorio.save(datos);
 }
 
@@ -42,7 +48,7 @@ public PlanSemanal modificar (UUID id, PlanSemanal datos){
     } else {
         PlanSemanal planEncontrado = planBuscado.get();
         
-        
+        this.validador.validarnombre(datos.getNombre());
         planEncontrado.setNombre(datos.getNombre());
         planEncontrado.setFechaInicio(datos.getFechaInicio());
         planEncontrado.setFechaFin(datos.getFechaFin());

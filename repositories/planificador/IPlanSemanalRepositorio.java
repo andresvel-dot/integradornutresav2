@@ -18,6 +18,8 @@ public interface IPlanSemanalRepositorio extends JpaRepository<PlanSemanal, UUID
     List<PlanSemanal> findByFechaInicioBetween(LocalDate desde, LocalDate hasta);
 
    Boolean existsByIdUsuarioAndActivoTrue(UUID idUsuario);
+
+   Optional <PlanSemanal> findByFechaFin(LocalDate fechaFin, LocalDate fechaInicio);
 }
 
 
