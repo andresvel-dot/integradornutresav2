@@ -11,6 +11,8 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface IPlanSemanalRepositorio extends JpaRepository<PlanSemanal, UUID> {
 
+    List<PlanSemanal>findById(UUID id);
+
     List<PlanSemanal> findByIdUsuario(UUID idUsuario);
 
     Optional<PlanSemanal> findByIdUsuarioAndActivoTrue(UUID idUsuario);
